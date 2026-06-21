@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Sans SC', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #e2e8f0;
+  background-color: #0a1628;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: #0a1628;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 30, 61, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 136, 255, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 136, 255, 0.7);
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-glass backdrop-blur-md border border-glass-border rounded-lg;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-tech-blue text-white rounded-md hover:bg-tech-blue/80 transition-all duration-200 shadow-glow-blue hover:shadow-glow-cyan disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 bg-alert-red text-white rounded-md hover:bg-alert-red/80 transition-all duration-200 shadow-glow-red disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-success {
+    @apply px-4 py-2 bg-tech-green text-white rounded-md hover:bg-tech-green/80 transition-all duration-200 shadow-glow-green disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply px-4 py-2 bg-transparent border border-tech-blue/50 text-tech-blue rounded-md hover:bg-tech-blue/10 hover:border-tech-blue transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 bg-space-dark border border-glass-border rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-tech-blue focus:ring-1 focus:ring-tech-blue/50 transition-all duration-200;
+  }
+
+  .data-card {
+    @apply glass-panel p-4 relative overflow-hidden;
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 10px rgba(30, 136, 255, 0.8);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.8);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 10px rgba(255, 71, 87, 0.8);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 71, 87, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(255, 71, 87, 0.8); }
+}
+
+.pulse-warning {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(30, 136, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 136, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
